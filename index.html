@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naqsh ustasi: o‘zbek naqshini chizing</title>
+<meta name="description" content="Simmetriyali ustaxona va olti girih darsi. Naqshingizni SVG va PNG qilib saqlang.">
+<meta name="theme-color" content="#1c0d18">
+<meta name="author" content="Bahtiyorjon Hakimov">
+<meta name="copyright" content="Dastur va girih darslari: (c) 2026 Bahtiyorjon Hakimov. Foydalanuvchi chizgan naqsh foydalanuvchiniki.">
+<meta name="rights" content="Dastur va darslar muallifniki; foydalanuvchi chizgan naqsh foydalanuvchiniki.">
+<link rel="icon" href="belgi.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="uslub.css">
+<link rel="modulepreload" href="js/asosiy.js">
+<link rel="modulepreload" href="js/bezak.js">
+<link rel="modulepreload" href="js/chizgich.js">
+<link rel="modulepreload" href="js/eksport.js">
+<link rel="modulepreload" href="js/girih-dars.js">
+<link rel="modulepreload" href="js/girih.js">
+<link rel="modulepreload" href="js/shakl.js">
+<link rel="modulepreload" href="js/simmetriya.js">
+</head>
+<body class="katalogsiz">
+<header class="bosh">
+  <a class="belgi" href="#ustaxona" aria-label="Naqsh ustasi"><img src="belgi.svg" alt="" width="34" height="34"><span>Naqsh ustasi</span></a>
+  <nav aria-label="Bo‘limlar"><a href="#katalog">Katalog</a><a href="#ustaxona">Ustaxona</a><a href="#girih">Girih</a></nav>
+</header>
+
+<main id="ustaxona" class="sahna" hidden>
+  <h1 class="faqat-ovoz">Ustaxona</h1>
+  <div class="ustun">
+    <section class="panel" data-panel="chizish">
+      <h2>Asbob</h2>
+      <div class="asboblar" id="asboblar" role="radiogroup" aria-label="Asbob"></div>
+      <label class="surgich"><span>Qalinlik <output id="eni-son"></output></span><input type="range" id="eni" min="2" max="40"></label>
+      <h2>Rang</h2>
+      <div class="ranglar" id="ranglar"></div>
+    </section>
+    <section class="panel" data-panel="bezak">
+      <h2>Tayyor bezak</h2>
+      <div class="bezaklar" id="bezaklar"></div>
+      <p class="izoh">Bosing: naqshga tushadi, keyin suring.</p>
+    </section>
+  </div>
+
+  <div class="orta">
+    <div class="ustki">
+      <div class="segment" id="korinish"><button data-k="naqsh" aria-pressed="true">Naqsh</button><button data-k="takror" aria-pressed="false">Takror</button></div>
+      <span class="bosh-joy"></span>
+      <button class="ikon" id="orqaga" aria-label="Bekor qilish" title="Bekor qilish (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12"/></svg></button>
+      <button class="ikon" id="oldinga" aria-label="Qaytarish" title="Qaytarish (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12"/></svg></button>
+      <button class="ikon" id="tozala" aria-label="Yangi naqsh" title="Yangi naqsh"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M12.500 11.500v6M9.500 14.500h6"/></svg></button>
+      <button class="asosiy" id="saqla">Saqlash</button>
+    </div>
+    <div class="tuval-qobiq" id="qobiq"><canvas id="tuval" aria-label="Chizish maydoni"></canvas><p class="taklif" id="taklif" hidden>Barmoq yoki sichqoncha bilan chizing</p></div>
+    <div class="takror-sozlama" id="takror-sozlama" hidden>
+      <label class="surgich"><span>Yaqinlik</span><input type="range" id="masshtab" min="8" max="70" value="26"></label>
+      <div class="faqat-aylana"><label class="surgich"><span>Zichlik</span><input type="range" id="zich" min="60" max="130"></label><div class="segment" id="joylash"><button data-j="qator">Qator</button><button data-j="uya">Uya</button></div></div>
+    </div>
+  </div>
+
+  <div class="ustun">
+    <section class="panel" data-panel="simmetriya">
+      <h2>Simmetriya</h2>
+      <div class="segment keng" id="rejim"><button data-r="aylana">Aylana</button><button data-r="tor">To‘r</button></div>
+      <div class="faqat-aylana"><label class="surgich"><span>Bo‘laklar <output id="n-son"></output></span><input type="range" id="n" min="2" max="24"></label></div>
+      <div class="faqat-tor"><div class="torlar" id="torlar"></div><label class="surgich"><span>Katak</span><input type="range" id="katak" min="120" max="500" step="10"></label></div>
+      <label class="kalit"><input type="checkbox" id="kozgu"><span>Ko‘zgu aksi</span></label>
+      <label class="kalit"><input type="checkbox" id="yordam" checked><span>Yordamchi chiziqlar</span></label>
+      <h2>Fon</h2>
+      <div class="ranglar" id="fonlar"></div>
+    </section>
+    <section class="panel" data-panel="qatlam">
+      <h2>Qatlamlar</h2>
+      <div id="tanlangan" class="tanlangan" hidden>
+        <label class="surgich"><span>O‘lcham</span><input type="range" id="olcham" min="40" max="1000"></label>
+        <label class="surgich"><span>Burish</span><input type="range" id="burish" min="-180" max="180"></label>
+        <label class="kalit"><input type="checkbox" id="bir"><span>Takrorlanmasin</span></label>
+      </div>
+      <ul id="qatlamlar" class="qatlamlar"></ul>
+    </section>
+  </div>
+  <div class="yorliqlar" id="yorliqlar" role="tablist"><button data-p="chizish">Chizish</button><button data-p="simmetriya">Simmetriya</button><button data-p="bezak">Bezak</button><button data-p="qatlam">Qatlam</button></div>
+</main>
+
+<main id="katalog" class="katalog" hidden>
+  <div class="katalog-bosh"><h1>Ornamentlar</h1><input type="search" id="qidir" placeholder="Nomi, hududi yoki hunari" aria-label="Qidirish"></div>
+  <div class="suzgich"><div class="chiplar" id="shakllar"></div><div class="suz-ong"><select id="hudud" aria-label="Hudud"></select><div class="ranglar kichik" id="rang-suz" aria-label="Rang bo‘yicha"></div></div></div>
+  <div class="mato" id="mato"></div>
+  <p class="bosh-holat" id="topilmadi" hidden>Bunday ornament yo‘q. Boshqa so‘z yoki rangni sinab ko‘ring.</p>
+</main>
+
+<main id="girih" class="girih" hidden>
+  <div class="girih-rasm"><svg id="girih-svg" viewBox="-60 -60 120 120" role="img" aria-label="Girih yasash"></svg></div>
+  <div class="girih-matn">
+    <div class="darslar" id="darslar" role="group" aria-label="Girih darslari"></div>
+    <h1 id="girih-nom"></h1>
+    <ol class="qadamlar" id="qadamlar"></ol>
+    <p id="qadam-matn" class="qadam-matn" aria-live="polite"></p>
+    <label class="surgich" id="burchak-qobiq"><span>Nur burchagi <output id="burchak-son"></output></span><input type="range" id="burchak" min="32" max="74" value="58"></label>
+    <p id="vazifa" class="vazifa" role="status" hidden></p>
+    <div class="girih-tugma"><button class="ikkinchi" id="q-orqa">Oldingi</button><button class="asosiy" id="q-old">Keyingi qadam</button></div>
+    <button class="ikkinchi keng" id="girih-ustaxona" hidden>Ustaxonada bezash</button>
+  </div>
+</main>
+
+<dialog id="batafsil"></dialog>
+<dialog id="saqlash"><form method="dialog"><div class="d-bosh"><h2>Naqshni saqlash</h2><button class="ikon" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></form><div id="saqlash-ichi"></div></dialog>
+<footer id="eh-huquq" class="huquq"><nav aria-label="Sayt"><a href="/">Bosh sahifa</a><a href="/#darsliklar">Darsliklar</a><a href="/qollanmalar/">Qo‘llanmalar</a><a href="/haqida/">Muallif</a><a href="/xarita/">Barcha sahifalar</a></nav>
+<p>Siz chizgan naqsh sizniki. Dastur va girih darslari: © 2026 Bahtiyorjon Hakimov.</p></footer>
+<div id="xabar" role="status"></div>
+
+<script type="module" src="js/asosiy.js"></script>
+<script src="/i18n.js"></script>
+<script src="/mavzu.js"></script>
+<script src="/himoya.js" defer></script>
+</body>
+</html>
