@@ -2,7 +2,7 @@
 
 Simmetriyali naqsh ustaxonasi va olti girih darsi. Natija SVG va PNG bo'lib saqlanadi.
 
-Manzil: https://eduhakimov.github.io/naqsh-ustasi/
+Manzil: https://eduhakimov.uz/naqsh-ustasi/
 
 © 2026 Bahtiyorjon Hakimov. Foydalanuvchi chizgan naqsh foydalanuvchiniki.
 Shriftlar: Manrope, Unbounded (SIL Open Font License 1.1).
